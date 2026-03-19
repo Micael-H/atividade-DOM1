@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Página Interativa</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .claro {
+      background-color: white;
+      color: black;
+    }
+
+    .escuro {
+      background-color: #121212;
+      color: white;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body class="claro">
+
+  <h1>Bem-vindo!</h1>
+
+  <!-- Campo de entrada -->
+  <input type="text" id="nome" placeholder="Digite seu nome">
+  <button id="enviar">Enviar</button>
+
+  <!-- Mensagem -->
+  <p id="mensagem"></p>
+
+  <!-- Botão de modo -->
+  <button id="modo">Alternar Modo</button>
+
+  <script>
+    // Selecionando elementos do DOM
+    const inputNome = document.getElementById("nome");
+    const botaoEnviar = document.getElementById("enviar");
+    const mensagem = document.getElementById("mensagem");
+    const botaoModo = document.getElementById("modo");
+    const body = document.body;
+
+    // Evento de clique - exibir mensagem
+    botaoEnviar.addEventListener("click", function() {
+      const nome = inputNome.value;
+
+      if (nome === "") {
+        mensagem.textContent = "Por favor, digite seu nome.";
+      } else {
+        mensagem.textContent = "Olá, " + nome + "! 👋";
+      }
+    });
+
+    // Evento de clique - alternar modo
+    botaoModo.addEventListener("click", function() {
+      if (body.classList.contains("claro")) {
+        body.classList.remove("claro");
+        body.classList.add("escuro");
+      } else {
+        body.classList.remove("escuro");
+        body.classList.add("claro");
+      }
+    });
+  </script>
+
+</body>
+</html>
